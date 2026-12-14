@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treeframe</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Treeframe</div>
+
+    <div class="group" role="toolbar" aria-label="Tools">
+      <button class="tool" data-tool="select" title="Select and move (V)">Select</button>
+      <button class="tool" data-tool="frame" title="Frame (F)">Frame</button>
+      <button class="tool" data-tool="rect" title="Rectangle (R)">Rect</button>
+      <button class="tool" data-tool="ellipse" title="Ellipse (O)">Ellipse</button>
+      <button class="tool" data-tool="text" title="Text (T)">Text</button>
+    </div>
+
+    <div class="group">
+      <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    </div>
+
+    <div class="group">
+      <button id="zoom-out" title="Zoom out (-)">−</button>
+      <span id="zoom-label" class="zoom-label">100%</span>
+      <button id="zoom-in" title="Zoom in (+)">+</button>
+      <button id="fit" title="Fit to content (0)">Fit</button>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="group doc-group">
+      <input id="title" class="title-input" aria-label="Document title" maxlength="200">
+      <select id="doc-select" aria-label="Open document"></select>
+      <button id="new-doc">New</button>
+      <button id="save" class="primary" title="Save (Ctrl+S)">Save</button>
+      <button id="export" title="Download as SVG">Export SVG</button>
+      <span id="status" class="status" role="status"></span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel left">
+      <h2>Layers</h2>
+      <ul id="layers" class="layers" role="tree" aria-label="Layers"></ul>
+      <div class="layer-actions">
+        <button id="forward" title="Bring forward (])">Forward</button>
+        <button id="backward" title="Send backward ([)">Backward</button>
+        <button id="duplicate" title="Duplicate (Ctrl+D)">Duplicate</button>
+        <button id="delete" title="Delete (Del)">Delete</button>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <svg id="canvas" class="canvas" xmlns="http://www.w3.org/2000/svg" aria-label="Design canvas">
+        <g id="viewport"><g id="content"></g></g>
+        <g id="overlay"></g>
+      </svg>
+      <div id="error-banner" class="error-banner" hidden></div>
+    </section>
+
+    <aside class="panel right">
+      <h2>Properties</h2>
+      <div id="props" class="props"></div>
+    </aside>
+  </main>
+</body>
+</html>
