@@ -1,0 +1,31 @@
+{
+  "name": "treeframe",
+  "version": "0.1.0",
+  "description": "A design-document engine: a tree of frames, shapes and text with invertible operations, undo/redo, layout, hit testing and SVG rendering, plus a browser editor.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sejal Joshi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sejal-2-7/treeframe.git"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "bin": {
+    "treeframe": "src/cli/treeframe.js"
+  },
+  "exports": {
+    ".": "./src/engine/index.js"
+  },
+  "scripts": {
+    "start": "node src/server/server.js",
+    "test": "node --test",
+    "typecheck": "tsc -p .",
+    "render": "node src/cli/treeframe.js render"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
